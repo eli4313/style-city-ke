@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Store admin | STYLE_CITY KE</title>
+  <style>
+    :root {
+      --forest: #183c32;
+      --forest-deep: #102b24;
+      --cream: #fff7e6;
+      --paper: #fffdfa;
+      --pink: #e887a6;
+      --pink-deep: #bd4d76;
+      --ink: #26332d;
+      --muted: #788079;
+      --line: #f0e1dc;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(135deg, #fff7e6, #fff0f3 60%, #e2f0e5);
+      font-family: var(--sans);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .topbar {
+      padding: 18px 24px;
+      background: var(--forest);
+      color: white;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: .1em; }
+    .brand span { color: #f1a5b8; }
+    .back-link { color: #e0e8e2; font-size: 13px; }
+    main { max-width: 1080px; padding: 56px 24px; margin: auto; }
+    h1 { margin: 0 0 9px; color: var(--forest); font: 500 42px/1.1 var(--serif); }
+    .intro { margin: 0 0 28px; color: var(--muted); line-height: 1.65; }
+    .panel {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 8px;
+      background: rgba(255,253,250,.96);
+      box-shadow: 0 16px 42px rgba(151,92,82,.12);
+    }
+    .login-panel { max-width: 470px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      color: #526057;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    input, select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--ink);
+      background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid rgba(24,60,50,.2); border-color: var(--forest); }
+    .button {
+      min-height: 44px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 3px;
+      color: white;
+      background: var(--forest);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .button:hover { background: var(--forest-deep); }
+    .button:disabled { opacity: .65; cursor: wait; }
+    .button.secondary { color: var(--forest); background: transparent; border: 1px solid #aeb8af; }
+    .text-link { display: inline-block; margin-top: 14px; color: var(--forest); font-size: 13px; text-decoration: underline; }
+    .notice { min-height: 20px; margin: 14px 0 0; color: var(--pink-deep); font-size: 13px; line-height: 1.5; }
+    .dashboard { display: none; }
+    .dashboard-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .dashboard-head h2 { margin: 0; color: var(--forest); font: 500 30px var(--serif); }
+    .security-panel { margin-bottom: 20px; }
+    .security-panel h3 { margin: 0 0 8px; color: var(--forest); font: 22px var(--serif); }
+    .security-panel > p:not(.notice) { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .security-title { margin: 0 0 9px; color: var(--forest); font: 500 26px var(--serif); }
+    .product-list { display: grid; gap: 12px; margin-top: 25px; }
+    .product-row {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      align-items: center;
+      gap: 15px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .product-row img { width: 76px; height: 82px; object-fit: cover; background: var(--cream); }
+    .product-row h3 { margin: 0 0 5px; color: var(--forest); font: 18px var(--serif); }
+    .product-row p { margin: 0; color: var(--muted); font-size: 12px; }
+    .remove-button {
+      padding: 9px 12px;
+      border: 1px solid #d5a5a9;
+      border-radius: 3px;
+      color: #8d314c;
+      background: white;
+      cursor: pointer;
+    }
+    .remove-button:disabled { opacity: .6; cursor: wait; }
+    .setup-note { padding: 15px; border-left: 4px solid var(--pink-deep); background: #fff0f3; line-height: 1.6; }
+    @media (max-width: 600px) {
+      main { padding: 38px 17px; }
+      .topbar { padding: 16px 17px; }
+      h1 { font-size: 36px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .dashboard-head { align-items: start; flex-direction: column; }
+      .product-row { grid-template-columns: 60px 1fr; }
+      .product-row img { width: 60px; height: 68px; }
+      .remove-button { grid-column: 2; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">STYLE_CITY <span>KE</span> · ADMIN</a>
+      <a class="back-link" href="index.html">View public store →</a>
+    </div>
+  </header>
+  <main>
+    <h1>Store dashboard</h1>
+    <p class="intro">Sign in with the boutique owner's account to manage the public collection.</p>
+    <p id="setupNotice" class="setup-note" hidden>Connect this page to Supabase first. Follow the setup steps in DEPLOYMENT.md.</p>
+
+    <section id="loginPanel" class="panel login-panel" hidden>
+      <form id="loginForm" class="form-grid">
+        <div class="field full">
+          <label for="email">Owner email</label>
+          <input id="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field full">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button id="loginButton" class="button field full" type="submit">Sign in</button>
+      </form>
+      <a id="forgotPasswordLink" class="text-link" href="#resetRequestForm">Forgot password?</a>
+      <form id="resetRequestForm" class="form-grid" hidden>
+        <p class="field full intro">Enter your owner email and we’ll send a password reset link if an account exists.</p>
+        <div class="field full">
+          <label for="resetEmail">Owner email</label>
+          <input id="resetEmail" type="email" autocomplete="username" required>
+        </div>
+        <button id="resetRequestButton" class="button field full" type="submit">Send reset link</button>
+        <button id="cancelResetButton" class="button secondary field full" type="button">Back to sign in</button>
+      </form>
+      <p id="resetRequestMessage" class="notice" role="status" hidden></p>
+      <p id="loginMessage" class="notice" role="status"></p>
+      <button id="loginSignOutButton" class="button secondary" type="button" hidden>Sign out this account</button>
+    </section>
+
+    <section id="recoveryPanel" class="panel login-panel" hidden>
+      <h2 class="security-title">Choose a new password</h2>
+      <p class="intro">Enter and confirm your new password to finish resetting it.</p>
+      <form id="recoveryPasswordForm" class="form-grid">
+        <div class="field full">
+          <label for="recoveryPassword">New password</label>
+          <input id="recoveryPassword" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="field full">
+          <label for="recoveryPasswordConfirm">Confirm new password</label>
+          <input id="recoveryPasswordConfirm" type="password" autocomplete="new-password" required>
+        </div>
+        <button id="recoveryPasswordButton" class="button field full" type="submit">Update password</button>
+      </form>
+      <p id="recoveryPasswordMessage" class="notice" role="status"></p>
+    </section>
+
+    <section id="dashboard" class="dashboard">
+      <div class="dashboard-head">
+        <h2>Manage products</h2>
+        <button id="signOutButton" class="button secondary" type="button">Sign out</button>
+      </div>
+      <div class="panel security-panel">
+        <h3>Change password</h3>
+        <p>Update the password for your admin account.</p>
+        <form id="changePasswordForm" class="form-grid">
+          <div class="field">
+            <label for="changePassword">New password</label>
+            <input id="changePassword" type="password" autocomplete="new-password" required>
+          </div>
+          <div class="field">
+            <label for="changePasswordConfirm">Confirm new password</label>
+            <input id="changePasswordConfirm" type="password" autocomplete="new-password" required>
+          </div>
+          <button id="changePasswordButton" class="button field full" type="submit">Change password</button>
+        </form>
+        <p id="changePasswordMessage" class="notice" role="status"></p>
+      </div>
+      <div class="panel">
+        <form id="productForm" class="form-grid">
+          <div class="field">
+            <label for="productName">Product name</label>
+            <input id="productName" name="name" maxlength="60" required>
+          </div>
+          <div class="field">
+            <label for="productCategory">Section</label>
+            <select id="productCategory" name="category" required>
+              <option value="Men">Men</option>
+              <option value="Ladies">Ladies</option>
+              <option value="Kids">Kids</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="productPrice">Price (KSh)</label>
+            <input id="productPrice" name="price" type="number" min="1" step="1" required>
+          </div>
+          <div class="field">
+            <label for="productPhoto">Clothing or shoe photo</label>
+            <input id="productPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </div>
+          <button id="addButton" class="button field full" type="submit">＋ Add to the collection</button>
+        </form>
+        <p id="productMessage" class="notice" role="status"></p>
+      </div>
+      <div id="productList" class="product-list" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var config = window.STORE_SUPABASE_CONFIG;
+      var loginPanel = document.getElementById("loginPanel");
+      var dashboard = document.getElementById("dashboard");
+      var recoveryPanel = document.getElementById("recoveryPanel");
+      var loginMessage = document.getElementById("loginMessage");
+      var recoveryPasswordMessage = document.getElementById("recoveryPasswordMessage");
+      var productMessage = document.getElementById("productMessage");
+      var productList = document.getElementById("productList");
+      var setupNotice = document.getElementById("setupNotice");
+      var recoveryMode = /(?:^|&)type=recovery(?:&|$)/.test(window.location.hash.substring(1));
+      var client;
+
+      function isConfigured() {
+        return config && config.url && config.anonKey && config.adminUserId &&
+          config.url.indexOf("YOUR_SUPABASE_URL") === -1 &&
+          config.anonKey.indexOf("YOUR_SUPABASE_ANON_KEY") === -1 &&
+          config.adminUserId.indexOf("YOUR_ADMIN_USER_UUID") === -1 &&
+          window.supabase;
+      }
+
+      function publicImageUrl(path) {
+        return client.storage.from("catalog-images").getPublicUrl(path).data.publicUrl;
+      }
+
+      async function removeUploadedImage(path) {
+        try {
+          var result = await client.storage.from("catalog-images").remove([path]);
+          if (result.error) {
+            console.error("Could not clean up the unlinked product photo.", result.error);
+            return false;
+          }
+          return true;
+        } catch (error) {
+          console.error("Could not clean up the unlinked product photo.", error);
+          return false;
+        }
+      }
+
+      function setSignedIn(session) {
+        if (recoveryMode) {
+          loginPanel.hidden = true;
+          recoveryPanel.hidden = false;
+          dashboard.style.display = "none";
+          return;
+        }
+        recoveryPanel.hidden = true;
+        var isAdmin = session && session.user && session.user.id === config.adminUserId;
+        loginPanel.hidden = !!isAdmin;
+        dashboard.style.display = isAdmin ? "block" : "none";
+        document.getElementById("loginSignOutButton").hidden = !session || isAdmin;
+        if (session && !isAdmin) {
+          loginMessage.textContent = "This account is not authorized to manage the store.";
+          return;
+        }
+        if (isAdmin) loadProducts();
+      }
+
+      async function loadProducts() {
+        productList.replaceChildren();
+        var loading = document.createElement("p");
+        loading.className = "intro";
+        loading.textContent = "Loading products…";
+        productList.appendChild(loading);
+        var result;
+        try {
+          result = await client.from("products")
+            .select("id, name, category, price, image_path, created_at")
+            .order("created_at", { ascending: false });
+        } catch (error) {
+          console.error("Could not load products.", error);
+          productList.textContent = "Products could not be loaded. Please try again.";
+          return;
+        }
+        if (result.error) {
+          console.error("Could not load products.", result.error);
+          productList.textContent = "Products could not be loaded. Please try again.";
+          return;
+        }
+        productList.replaceChildren();
+        if (!result.data.length) {
+          productList.textContent = "No products have been added yet.";
+          return;
+        }
+        result.data.forEach(function (product) {
+          var row = document.createElement("article");
+          row.className = "product-row";
+          var image = document.createElement("img");
+          image.src = publicImageUrl(product.image_path);
+          image.alt = product.name;
+          var details = document.createElement("div");
+          var name = document.createElement("h3");
+          name.textContent = product.name;
+          var description = document.createElement("p");
+          description.textContent = product.category + " · KSh " + Number(product.price).toLocaleString("en-KE");
+          details.append(name, description);
+          var remove = document.createElement("button");
+          remove.className = "remove-button";
+          remove.type = "button";
+          remove.textContent = "Remove";
+          remove.addEventListener("click", function () { removeProduct(product, remove); });
+          row.append(image, details, remove);
+          productList.appendChild(row);
+        });
+      }
+
+      async function removeProduct(product, button) {
+        button.disabled = true;
+        productMessage.textContent = "";
+        var deleted;
+        try {
+          deleted = await client.from("products")
+            .delete()
+            .eq("id", product.id)
+            .select("id")
+            .maybeSingle();
+        } catch (error) {
+          button.disabled = false;
+          productMessage.textContent = "Could not remove this product. Please try again.";
+          console.error("Could not remove product.", error);
+          return;
+        }
+        if (deleted.error || !deleted.data) {
+          button.disabled = false;
+          productMessage.textContent = deleted.error ? deleted.error.message : "Product not found or not permitted.";
+          return;
+        }
+        var imageResult;
+        try {
+          imageResult = await client.storage.from("catalog-images").remove([product.image_path]);
+        } catch (error) {
+          console.error("Product was removed, but its image could not be deleted.", error);
+          productMessage.textContent = "Product removed, but its image file could not be cleaned up.";
+          await loadProducts();
+          return;
+        }
+        if (imageResult.error) {
+          console.error("Product was removed, but its image could not be deleted.", imageResult.error);
+          productMessage.textContent = "Product removed, but its image file could not be cleaned up.";
+        } else {
+          productMessage.textContent = "Product removed.";
+        }
+        await loadProducts();
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var button = document.getElementById("loginButton");
+        button.disabled = true;
+        loginMessage.textContent = "";
+        var result;
+        try {
+          result = await client.auth.signInWithPassword({
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value
+          });
+        } catch (error) {
+          button.disabled = false;
+          loginMessage.textContent = "Sign-in failed. Check your connection and try again.";
+          console.error("Owner sign-in failed.", error);
+          return;
+        }
+        button.disabled = false;
+        if (result.error) {
+          loginMessage.textContent = "Sign-in failed. Check your email and password.";
+          console.error("Owner sign-in failed.", result.error);
+          return;
+        }
+        setSignedIn(result.data.session);
+      });
+
+      document.getElementById("forgotPasswordLink").addEventListener("click", function (event) {
+        event.preventDefault();
+        document.getElementById("loginForm").hidden = true;
+        document.getElementById("forgotPasswordLink").hidden = true;
+        document.getElementById("resetRequestForm").hidden = false;
+        document.getElementById("resetEmail").value = document.getElementById("email").value.trim();
+        document.getElementById("resetRequestMessage").hidden = true;
+      });
+
+      document.getElementById("cancelResetButton").addEventListener("click", function () {
+        document.getElementById("resetRequestForm").hidden = true;
+        document.getElementById("loginForm").hidden = false;
+        document.getElementById("forgotPasswordLink").hidden = false;
+        document.getElementById("resetRequestMessage").hidden = true;
+      });
+
+      document.getElementById("resetRequestForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var button = document.getElementById("resetRequestButton");
+        var message = document.getElementById("resetRequestMessage");
+        button.disabled = true;
+        message.hidden = false;
+        message.textContent = "";
+        var result;
+        try {
+          result = await client.auth.resetPasswordForEmail(
+            document.getElementById("resetEmail").value.trim(),
+            { redirectTo: window.location.origin + window.location.pathname }
+          );
+        } catch (error) {
+          message.textContent = "Could not send a reset email. Please try again.";
+          console.error("Could not request password reset.", error);
+          button.disabled = false;
+          return;
+        }
+        button.disabled = false;
+        if (result.error) {
+          message.textContent = "Could not send a reset email. Please try again.";
+          console.error("Could not request password reset.", result.error);
+          return;
+        }
+        message.textContent = "If an account exists for this email, reset instructions will be sent.";
+      });
+
+      async function updatePassword(event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        var isRecovery = form.id === "recoveryPasswordForm";
+        var passwordId = isRecovery ? "recoveryPassword" : "changePassword";
+        var confirmId = isRecovery ? "recoveryPasswordConfirm" : "changePasswordConfirm";
+        var message = document.getElementById(isRecovery ? "recoveryPasswordMessage" : "changePasswordMessage");
+        var button = document.getElementById(isRecovery ? "recoveryPasswordButton" : "changePasswordButton");
+        var password = document.getElementById(passwordId).value;
+        if (password !== document.getElementById(confirmId).value) {
+          message.textContent = "The passwords do not match.";
+          return;
+        }
+
+        button.disabled = true;
+        message.textContent = "";
+        var result;
+        try {
+          result = await client.auth.updateUser({ password: password });
+        } catch (error) {
+          button.disabled = false;
+          message.textContent = "Could not update your password. Please try again.";
+          console.error("Could not update password.", error);
+          return;
+        }
+        button.disabled = false;
+        if (result.error) {
+          message.textContent = result.error.message || "Could not update your password. Please try again.";
+          console.error("Could not update password.", result.error);
+          return;
+        }
+
+        form.reset();
+        if (!isRecovery) {
+          message.textContent = "Your password has been changed.";
+          return;
+        }
+
+        var recoveredEmail = result.data.user && result.data.user.email;
+        message.textContent = "Password updated. Signing out of the reset session…";
+        var signOutResult;
+        try {
+          signOutResult = await client.auth.signOut();
+        } catch (error) {
+          message.textContent = "Password updated, but the reset session could not be closed. Refresh and sign in again.";
+          console.error("Could not close password recovery session.", error);
+          return;
+        }
+        if (signOutResult.error) {
+          message.textContent = "Password updated, but the reset session could not be closed. Refresh and sign in again.";
+          console.error("Could not close password recovery session.", signOutResult.error);
+          return;
+        }
+
+        recoveryMode = false;
+        recoveryPanel.hidden = true;
+        loginPanel.hidden = false;
+        document.getElementById("loginForm").hidden = false;
+        document.getElementById("forgotPasswordLink").hidden = false;
+        document.getElementById("email").value = recoveredEmail || "";
+        loginMessage.textContent = "Your password has been reset. Sign in with your new password.";
+      }
+
+      document.getElementById("recoveryPasswordForm").addEventListener("submit", updatePassword);
+      document.getElementById("changePasswordForm").addEventListener("submit", updatePassword);
+
+      document.getElementById("signOutButton").addEventListener("click", async function () {
+        var result;
+        try {
+          result = await client.auth.signOut();
+        } catch (error) {
+          productMessage.textContent = "Could not sign out. Please try again.";
+          console.error("Could not sign out.", error);
+          return;
+        }
+        if (result.error) {
+          productMessage.textContent = "Could not sign out. Please try again.";
+          console.error("Could not sign out.", result.error);
+          return;
+        }
+        dashboard.style.display = "none";
+        loginPanel.hidden = false;
+        loginMessage.textContent = "You have signed out.";
+      });
+
+      document.getElementById("loginSignOutButton").addEventListener("click", async function () {
+        var result;
+        try {
+          result = await client.auth.signOut();
+        } catch (error) {
+          loginMessage.textContent = "Could not sign out. Please try again.";
+          console.error("Could not sign out.", error);
+          return;
+        }
+        if (result.error) {
+          loginMessage.textContent = "Could not sign out. Please try again.";
+          console.error("Could not sign out.", result.error);
+        }
+      });
+
+      document.getElementById("productForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        var button = document.getElementById("addButton");
+        var name = document.getElementById("productName").value.trim();
+        var category = document.getElementById("productCategory").value;
+        var price = Number(document.getElementById("productPrice").value);
+        var photo = document.getElementById("productPhoto").files[0];
+        var extensionByType = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+        if (!name || name.length > 60 || !Number.isInteger(price) || price < 1 ||
+            !photo || !extensionByType[photo.type] || photo.size > 5242880) {
+          productMessage.textContent = "Enter a name and positive whole-number price, and choose a JPG, PNG, or WebP photo under 5 MB.";
+          return;
+        }
+
+        button.disabled = true;
+        productMessage.textContent = "";
+        var sessionResult = await client.auth.getSession();
+        var user = sessionResult.data && sessionResult.data.session && sessionResult.data.session.user;
+        if (sessionResult.error || !user || user.id !== config.adminUserId) {
+          button.disabled = false;
+          productMessage.textContent = "Your admin session is no longer valid. Sign in again.";
+          return;
+        }
+
+        var imagePath = user.id + "/" + crypto.randomUUID() + "." + extensionByType[photo.type];
+        var upload;
+        try {
+          upload = await client.storage.from("catalog-images").upload(imagePath, photo, {
+            contentType: photo.type,
+            cacheControl: "3600",
+            upsert: false
+          });
+        } catch (error) {
+          button.disabled = false;
+          productMessage.textContent = "Photo upload failed. Please try again.";
+          console.error("Could not upload product photo.", error);
+          return;
+        }
+        if (upload.error) {
+          button.disabled = false;
+          productMessage.textContent = "Photo upload failed. Please try again.";
+          console.error("Could not upload product photo.", upload.error);
+          return;
+        }
+
+        var insert;
+        try {
+          insert = await client.from("products").insert({
+            name: name,
+            category: category,
+            price: price,
+            image_path: imagePath
+          }).select("id").single();
+        } catch (error) {
+          console.error("Could not save product.", error);
+          var thrownCleanup = await removeUploadedImage(imagePath);
+          button.disabled = false;
+          productMessage.textContent = !thrownCleanup
+            ? "Product save failed, and the uploaded photo could not be removed. Contact support before retrying."
+            : "Product could not be saved. Please try again.";
+          return;
+        }
+        if (insert.error) {
+          var cleanup = await removeUploadedImage(imagePath);
+          button.disabled = false;
+          productMessage.textContent = !cleanup
+            ? "Product save failed, and the uploaded photo could not be removed. Contact support before retrying."
+            : "Product could not be saved. Please try again.";
+          console.error("Could not save product.", insert.error);
+          return;
+        }
+
+        form.reset();
+        productMessage.textContent = "Product added to the public collection.";
+        button.disabled = false;
+        await loadProducts();
+      });
+
+      if (!isConfigured()) {
+        setupNotice.hidden = false;
+        return;
+      }
+
+      client = window.supabase.createClient(config.url, config.anonKey);
+      loginPanel.hidden = recoveryMode;
+      recoveryPanel.hidden = !recoveryMode;
+      client.auth.getSession().then(function (result) {
+        if (result.error) {
+          var message = recoveryMode ? recoveryPasswordMessage : loginMessage;
+          message.textContent = "Could not verify your session. Refresh and try again.";
+          console.error("Could not load auth session.", result.error);
+          return;
+        }
+        setSignedIn(result.data.session);
+      }).catch(function (error) {
+        var message = recoveryMode ? recoveryPasswordMessage : loginMessage;
+        message.textContent = "Could not verify your session. Refresh and try again.";
+        console.error("Could not load auth session.", error);
+      });
+      client.auth.onAuthStateChange(function (event, session) {
+        if (event === "PASSWORD_RECOVERY") recoveryMode = true;
+        setSignedIn(session);
+      });
+    }());
+  </script>
+</body>
+</html>

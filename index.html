@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bd4d76">
+  <meta name="description" content="Shop thoughtfully chosen fashion for the whole family at STYLE_CITY KE, Langata, Nairobi.">
+  <title>STYLE_CITY KE | Fashion for everyone</title>
+  <style>
+    :root {
+      --forest: #183c32;
+      --forest-deep: #102b24;
+      --cream: #fff7e6;
+      --paper: #fffdfa;
+      --pink: #e887a6;
+      --pink-deep: #bd4d76;
+      --pink-light: #fff0f3;
+      --yellow: #f6cb59;
+      --yellow-light: #fff5d5;
+      --lavender: #eee8fa;
+      --mint: #e2f0e5;
+      --ink: #26332d;
+      --muted: #788079;
+      --line: #f0e1dc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 2% 16%, rgba(232, 135, 166, .10), transparent 25%),
+        radial-gradient(ellipse at 96% 47%, rgba(246, 203, 89, .12), transparent 24%),
+        var(--paper);
+      font-family: var(--sans);
+    }
+    button, input, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    .announcement {
+      padding: 9px 16px;
+      color: #fff;
+      background: linear-gradient(90deg, var(--forest), #285b4c 68%, #bd4d76);
+      border-bottom: 3px solid var(--yellow);
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      background: rgba(255, 253, 250, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      max-width: 1240px;
+      min-height: 76px;
+      padding: 0 28px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--forest);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+    .brand-mark { width: 36px; height: 36px; flex: 0 0 auto; }
+    .brand span { color: var(--pink-deep); }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a {
+      color: #4a544d;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    nav a:hover { color: var(--pink-deep); }
+    .header-action, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 3px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .header-action {
+      padding: 12px 17px;
+      color: white;
+      background: linear-gradient(135deg, var(--pink-deep), #db7094);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .header-action:hover, .button:hover { transform: translateY(-2px); }
+    .hero {
+      min-height: 540px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(255, 255, 255, .9), transparent 30%),
+        linear-gradient(120deg, #fff2f3 0%, #fff8df 52%, #ffebcf 100%);
+      overflow: hidden;
+    }
+    .hero-copy {
+      max-width: 620px;
+      padding: 90px 8vw 84px max(28px, calc((100vw - 1184px) / 2));
+      align-self: center;
+    }
+    .eyebrow {
+      color: var(--pink-deep);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 20px 0;
+      color: var(--forest);
+      font: 500 clamp(43px, 5vw, 69px)/1.07 var(--serif);
+      letter-spacing: -.035em;
+    }
+    h1 em { color: var(--pink-deep); font-weight: 400; }
+    .hero-copy p {
+      max-width: 420px;
+      margin-bottom: 29px;
+      color: #667068;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .button {
+      padding: 15px 21px;
+      color: white;
+      background: var(--forest);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .button:hover { background: var(--forest-deep); }
+    .button-light {
+      color: var(--forest);
+      background: transparent;
+      border: 1px solid #aeb8af;
+    }
+    .button-light:hover { background: white; }
+    .hero-art {
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(140deg, #f8c5c8 0%, #f7d2a3 48%, #c5dfca 100%);
+    }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(16, 43, 36, .28));
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .hero-stamp {
+      position: absolute;
+      z-index: 2;
+      right: 12%;
+      bottom: 11%;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-content: center;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 50%;
+      color: white;
+      background: rgba(189, 77, 118, .88);
+      text-align: center;
+      font: 14px/1.35 var(--serif);
+    }
+    .hero-stamp small {
+      font: 8px var(--sans);
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .benefits {
+      display: flex;
+      justify-content: center;
+      gap: clamp(25px, 7vw, 100px);
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #fff9e8, #fff0f3 52%, #f5efff);
+      color: #59645d;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .benefits span::before { content: "✦"; margin-right: 9px; color: var(--pink-deep); }
+    .section {
+      max-width: 1240px;
+      padding: 88px 28px;
+      margin: auto;
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    h2 {
+      margin: 11px 0 0;
+      color: var(--forest);
+      font: 500 clamp(34px, 4vw, 47px)/1.1 var(--serif);
+      letter-spacing: -.025em;
+    }
+    .section-heading p {
+      max-width: 320px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .category-bar {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 3px 0 20px;
+      scrollbar-width: thin;
+    }
+    .filter-button {
+      flex: 0 0 auto;
+      padding: 11px 18px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: #59645d;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .filter-button.active, .filter-button:hover {
+      color: #fff;
+      border-color: var(--pink-deep);
+      background: var(--pink-deep);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .product-card {
+      position: relative;
+      min-width: 0;
+      background: #fff;
+      border-radius: 5px;
+      box-shadow: 0 8px 24px rgba(100, 64, 59, .08);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 16px 30px rgba(100, 64, 59, .15); }
+    .product-image {
+      aspect-ratio: 4 / 4.7;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fff0f3, #fff5d5);
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #fff0f3, #fff5d5 52%, #e8f3e8);
+    }
+    .product-placeholder svg { width: 58%; height: 70%; }
+    .product-info { padding: 16px 2px 4px; }
+    .product-category {
+      color: var(--pink-deep);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .product-title {
+      margin: 8px 0 6px;
+      color: var(--forest);
+      font: 20px var(--serif);
+    }
+    .product-price { margin-bottom: 14px; color: #657067; font-size: 13px; }
+    .order-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #91a096;
+      color: var(--forest);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .remove-product {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 7px 9px;
+      border: 0;
+      border-radius: 2px;
+      color: white;
+      background: rgba(16, 43, 36, .8);
+      font-size: 10px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 50px 20px;
+      color: var(--muted);
+      background: var(--cream);
+      text-align: center;
+      font-size: 14px;
+    }
+    .upload-section { background: linear-gradient(115deg, var(--yellow-light), var(--pink-light)); }
+    .upload-inner {
+      max-width: 1240px;
+      padding: 78px 28px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: center;
+      gap: 60px;
+    }
+    .upload-copy h2 { margin-bottom: 15px; }
+    .upload-copy p {
+      max-width: 390px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .upload-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 25px;
+      background: rgba(255, 253, 250, .94);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 8px;
+      box-shadow: 0 16px 42px rgba(151, 92, 82, .13);
+    }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      color: #526057;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .field input, .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid rgba(24, 60, 50, .2);
+      border-color: var(--forest);
+    }
+    .upload-hint {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .form-message {
+      grid-column: 1 / -1;
+      min-height: 17px;
+      margin: 0;
+      color: var(--forest);
+      font-size: 12px;
+    }
+    .about-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: linear-gradient(115deg, var(--forest), #245747 72%, #783c62);
+      color: white;
+    }
+    .about-art {
+      min-height: 320px;
+      background:
+        radial-gradient(circle at 22% 25%, #fff1a9 0 7%, transparent 7.5%),
+        radial-gradient(circle at 80% 75%, rgba(255,255,255,.4) 0 11%, transparent 11.5%),
+        radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.23), transparent 45%),
+        linear-gradient(125deg, #e889a5, #f1a37f 58%, #f5cd65);
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.9);
+      font: clamp(48px, 8vw, 96px) var(--serif);
+      letter-spacing: .06em;
+    }
+    .about-copy {
+      max-width: 600px;
+      padding: 70px 9vw;
+      align-self: center;
+    }
+    .about-copy .eyebrow { color: #ffd879; }
+    .about-copy h2 { margin: 15px 0; color: white; }
+    .about-copy p { margin: 0; color: #d4dfd8; font-size: 14px; line-height: 1.8; }
+    footer {
+      padding: 42px 28px 25px;
+      color: #d5ded8;
+      background: var(--forest-deep);
+    }
+    .footer-inner {
+      max-width: 1184px;
+      margin: auto;
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 35px;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: white;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+    .footer-brand .brand-mark { width: 32px; height: 32px; }
+    .footer-brand span { color: #e0a99c; }
+    .footer-note { margin: 10px 0 0; color: #aab8af; font-size: 12px; }
+    .footer-contact { display: grid; gap: 8px; font-size: 12px; }
+    .footer-contact a:hover { color: white; }
+    .copyright {
+      max-width: 1184px;
+      padding-top: 23px;
+      margin: 30px auto 0;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: #93a49a;
+      font-size: 10px;
+    }
+    .developer-credit {
+      max-width: 1184px;
+      margin: 5px auto 0;
+      color: #93a49a;
+      font-size: 9px;
+      text-align: right;
+    }
+    .whatsapp-float {
+      position: fixed;
+      z-index: 6;
+      right: 22px;
+      bottom: 22px;
+      padding: 13px 17px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-radius: 30px;
+      color: white;
+      background: #208b59;
+      box-shadow: 0 8px 22px rgba(0,0,0,.2);
+      font-size: 12px;
+      font-weight: 750;
+    }
+    @media (max-width: 900px) {
+      .header-inner { padding: 0 20px; gap: 15px; }
+      nav { gap: 16px; }
+      nav a { font-size: 10px; }
+      .header-action { padding: 11px 12px; font-size: 10px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+      .upload-inner { gap: 30px; }
+      .hero-copy { padding-left: 35px; }
+    }
+    @media (max-width: 650px) {
+      .announcement { font-size: 9px; }
+      .header-inner { min-height: 68px; flex-wrap: wrap; padding: 12px 17px; }
+      .brand { font-size: 16px; }
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 3px 0 2px;
+      }
+      nav a { flex: 0 0 auto; font-size: 9px; }
+      .header-action { margin-left: auto; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 60px 25px 48px; }
+      .hero-art { min-height: 340px; }
+      .hero-stamp { right: 8%; bottom: 8%; width: 90px; height: 90px; font-size: 12px; }
+      .benefits { flex-wrap: wrap; gap: 13px 22px; font-size: 9px; }
+      .section { padding: 63px 19px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .section-heading p { max-width: 400px; }
+      .product-grid { gap: 25px 13px; }
+      .product-title { font-size: 18px; }
+      .upload-inner { grid-template-columns: 1fr; padding: 62px 19px; gap: 27px; }
+      .upload-form { padding: 19px; gap: 12px; }
+      .about-strip { grid-template-columns: 1fr; }
+      .about-art { min-height: 210px; }
+      .about-copy { padding: 50px 24px; }
+      .footer-inner { flex-direction: column; }
+      footer { padding-right: 20px; padding-left: 20px; }
+      .whatsapp-float { right: 14px; bottom: 14px; }
+    }
+    @media (max-width: 390px) {
+      .upload-form { grid-template-columns: 1fr; }
+      .field.full, .form-message { grid-column: auto; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">STYLE THAT BRINGS EVERY GENERATION TOGETHER · LANGATA, NAIROBI</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="STYLE_CITY KE home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#183c32"/>
+          <path d="M8 17h24v15H8z" fill="#fff7e6"/>
+          <path d="M6 16l3-8h22l3 8z" fill="#e887a6"/>
+          <path d="M6 16h28v3a4 4 0 0 1-7 2 4 4 0 0 1-7 0 4 4 0 0 1-7 0 4 4 0 0 1-7-2z" fill="#fffdfa"/>
+          <path d="M18 24h6v8h-6zM11 23h5v5h-5z" fill="#f6cb59"/>
+        </svg>
+        STYLE_CITY <span>KE</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#collection" data-nav-filter="All">Shop all</a>
+        <a href="#collection" data-nav-filter="Men">Men</a>
+        <a href="#collection" data-nav-filter="Ladies">Ladies</a>
+        <a href="#collection" data-nav-filter="Kids">Kids</a>
+        <a href="#visit">Find us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">✅look Good.✅Feel Good .</span>
+        <h1>Find your<br>kind of <em>style.</em></h1>
+        <p>Fresh finds for him, her and the little ones. Discover pieces made for real life, right here in Langata.</p>
+        <a class="button" href="#collection">Explore the collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art">
+        <img class="hero-photo" src="home.png" alt="STYLE_CITY KE customers wearing boutique outfits and shoes">
+        <div class="hero-stamp"><small>Curated for</small>you<br>everyday</div>
+      </div>
+    </section>
+
+    <div class="benefits" aria-label="Shop highlights">
+      <span>Style for all ages</span><span>Easy WhatsApp orders</span><span>Locally loved in Langata</span>
+    </div>
+
+    <section class="section" id="collection">
+      <div class="section-heading">
+        <div><span class="eyebrow">The latest looks</span><h2>Shop the collection</h2></div>
+        <p>Discover clothing and shoes selected by the STYLE_CITY KE team.</p>
+      </div>
+      <div class="category-bar" role="group" aria-label="Filter products by category">
+        <button class="filter-button active" type="button" data-filter="All" aria-pressed="true">All pieces</button>
+        <button class="filter-button" type="button" data-filter="Men" aria-pressed="false">Men</button>
+        <button class="filter-button" type="button" data-filter="Ladies" aria-pressed="false">Ladies</button>
+        <button class="filter-button" type="button" data-filter="Kids" aria-pressed="false">Kids</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <div class="empty-state">Loading the collection…</div>
+      </div>
+    </section>
+
+    <section class="about-strip" id="visit">
+      <div class="about-art" aria-hidden="true">S C</div>
+      <div class="about-copy">
+        <span class="eyebrow">Your neighbourhood style shop</span>
+        <h2>Made for everybody.</h2>
+        <p>Come find us in Langata, Nairobi, or message us directly. We’re happy to help you find the right fit for the whole family.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#fff7e6"/>
+            <path d="M8 17h24v15H8z" fill="#183c32"/>
+            <path d="M6 16l3-8h22l3 8z" fill="#bd4d76"/>
+            <path d="M6 16h28v3a4 4 0 0 1-7 2 4 4 0 0 1-7 0 4 4 0 0 1-7 0 4 4 0 0 1-7-2z" fill="#fffdfa"/>
+            <path d="M18 24h6v8h-6zM11 23h5v5h-5z" fill="#f6cb59"/>
+          </svg>
+          STYLE_CITY <span>KE</span>
+        </div>
+        <p class="footer-note">A little something for everyone.</p>
+      </div>
+      <div class="footer-contact">
+        <a href="https://wa.me/254748417833" target="_blank" rel="noopener noreferrer">WhatsApp / Call: 0748 417 833</a>
+        <span>Langata, Nairobi, Kenya</span>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> STYLE_CITY KE. Made with style in Nairobi.</div>
+    <p class="developer-credit">Website developed by Elkanah</p>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/254748417833?text=Hi%20STYLE_CITY%20KE%2C%20I%27d%20like%20to%20make%20an%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat with STYLE_CITY KE on WhatsApp">
+    <span aria-hidden="true">◉</span> Order on WhatsApp
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var whatsappNumber = "254748417833";
+      var selectedFilter = "All";
+      var products = [];
+      var grid = document.getElementById("productGrid");
+      var config = window.STORE_SUPABASE_CONFIG;
+
+      function showMessage(text) {
+        var empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = text;
+        grid.replaceChildren(empty);
+      }
+
+      function renderProducts() {
+        var visible = products.filter(function (product) {
+          return selectedFilter === "All" || product.category === selectedFilter;
+        });
+        grid.replaceChildren();
+        if (!visible.length) {
+          showMessage(products.length ? "No products in this section yet." : "Our collection is being updated. Please check back soon.");
+          return;
+        }
+        visible.forEach(function (product) {
+          var card = document.createElement("article");
+          card.className = "product-card";
+          var imageWrap = document.createElement("div");
+          imageWrap.className = "product-image";
+          var image = document.createElement("img");
+          image.src = window.storeSupabase.storage.from("catalog-images").getPublicUrl(product.image_path).data.publicUrl;
+          image.alt = product.name;
+          image.loading = "lazy";
+          imageWrap.appendChild(image);
+
+          var info = document.createElement("div");
+          info.className = "product-info";
+          var category = document.createElement("span");
+          category.className = "product-category";
+          category.textContent = product.category;
+          var title = document.createElement("h3");
+          title.className = "product-title";
+          title.textContent = product.name;
+          var price = document.createElement("p");
+          price.className = "product-price";
+          price.textContent = "KSh " + Number(product.price).toLocaleString("en-KE");
+          var orderText = "Hi STYLE_CITY KE! I would like to order: " + product.name +
+            " (" + product.category + "), KSh " + Number(product.price).toLocaleString("en-KE") + ". Is it available?";
+          var order = document.createElement("a");
+          order.className = "order-link";
+          order.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(orderText);
+          order.target = "_blank";
+          order.rel = "noopener noreferrer";
+          order.textContent = "Order on WhatsApp →";
+          info.append(category, title, price, order);
+          card.append(imageWrap, info);
+          grid.appendChild(card);
+        });
+      }
+
+      function setFilter(category) {
+        selectedFilter = category;
+        document.querySelectorAll(".filter-button").forEach(function (button) {
+          var active = button.getAttribute("data-filter") === category;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        renderProducts();
+      }
+
+      document.querySelectorAll(".filter-button").forEach(function (button) {
+        button.addEventListener("click", function () { setFilter(button.getAttribute("data-filter")); });
+      });
+      document.querySelectorAll("[data-nav-filter]").forEach(function (link) {
+        link.addEventListener("click", function () { setFilter(link.getAttribute("data-nav-filter")); });
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      if (!config || !config.url || !config.anonKey || config.url.indexOf("YOUR_SUPABASE_URL") !== -1 ||
+          config.anonKey.indexOf("YOUR_SUPABASE_ANON_KEY") !== -1 || !window.supabase) {
+        console.error("Configure the Supabase project URL and anon key in supabase-config.js.");
+        showMessage("The collection is not connected yet. Please check back soon.");
+        return;
+      }
+
+      window.storeSupabase = window.supabase.createClient(config.url, config.anonKey);
+      window.storeSupabase.from("products")
+        .select("id, name, category, price, image_path, created_at")
+        .order("created_at", { ascending: false })
+        .then(function (result) {
+          if (result.error) {
+            console.error("Could not load STYLE_CITY KE products.", result.error);
+            showMessage("We could not load the collection right now. Please try again later.");
+            return;
+          }
+          products = result.data || [];
+          renderProducts();
+        })
+        .catch(function (error) {
+          console.error("Could not connect to the STYLE_CITY KE catalog.", error);
+          showMessage("We could not load the collection right now. Please try again later.");
+        });
+    }());
+  </script>
+</body>
+</html>
